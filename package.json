@@ -1,0 +1,20 @@
+{
+  "name": "equipe-mendes",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Site de agendamento da Barbearia Equipe Mendes",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.14.0",
+    "express": "^4.21.2",
+    "nodemailer": "^6.9.16",
+    "web-push": "^3.6.7"
+  }
+}

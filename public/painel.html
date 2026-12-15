@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <script>
+    // No celular (ou dentro do app), usa o painel feito para mobile.
+    (function () {
+      var phone = /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent) || matchMedia('(max-width: 760px)').matches;
+      if (phone || matchMedia('(display-mode: standalone)').matches) {
+        var q = new URLSearchParams(location.search);
+        var tab = { bloqueios: 1, clientes: 1, perfil: 1, equipe: 1, barbearia: 1 }[q.get('tab')] ? q.get('tab') : 'agenda';
+        window.__toMobilePanel = true; // o painel de computador não deve rodar (ele cancelaria o redirecionamento)
+        location.replace('/m/#/painel/' + tab + (q.get('date') ? '?date=' + q.get('date') : ''));
+      }
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Painel — Barbearia Equipe Mendes</title>
+  <meta name="theme-color" content="#0a0d14">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/icons/favicon-64.png" type="image/png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Kaushan+Script&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css?v=2">
+  <link rel="stylesheet" href="/css/account.css?v=2">
+</head>
+<body>
+  <header class="nav is-scrolled">
+    <div class="container nav__inner">
+      <a class="brand" href="/"><img data-img="logo" alt="" width="44" height="44"><span>Equipe Mendes</span></a>
+      <div class="nav__actions"><span data-user-slot></span></div>
+    </div>
+  </header>
+
+  <main class="page container">
+    <div class="page__head">
+      <div>
+        <p class="eyebrow">Painel da barbearia</p>
+        <h1 class="display" data-title>Agenda</h1>
+      </div>
+      <div class="admin-tabs" role="tablist" aria-label="Seções do painel">
+        <button role="tab" data-tab="agenda" aria-selected="true">Agenda</button>
+        <button role="tab" data-tab="bloqueios" aria-selected="false">Bloqueios</button>
+        <button role="tab" data-tab="clientes" aria-selected="false">Clientes</button>
+        <button role="tab" data-tab="perfil" aria-selected="false">Meu perfil</button>
+        <button role="tab" data-tab="equipe" aria-selected="false" data-owner-only>Equipe</button>
+        <button role="tab" data-tab="barbearia" aria-selected="false" data-owner-only>Barbearia</button>
+      </div>
+    </div>
+
+    <div class="card switch-row" style="margin-bottom:28px">
+      <div><strong>🔔 Avisos de agendamento neste aparelho</strong><small data-push-hint>Receba uma notificação a cada novo agendamento ou cancelamento.</small></div>
+      <button class="switch" role="switch" aria-checked="false" aria-label="Avisos de agendamento" data-push></button>
+    </div>
+
+    <!-- AGENDA -->
+    <section data-panel="agenda">
+      <div class="toolbar">
+        <div class="day-nav">
+          <button data-shift="-1" aria-label="Dia anterior">←</button>
+          <input class="input" type="date" data-date aria-label="Data">
+          <button data-shift="1" aria-label="Próximo dia">→</button>
+        </div>
+        <button class="btn btn--ghost btn--sm" data-today>Hoje</button>
+        <select class="input" data-barber aria-label="Barbeiro" data-owner-only><option value="">Todos os barbeiros</option></select>
+      </div>
+      <p class="day-label" data-day-label></p>
+      <div class="kpis">
+        <div class="kpi"><small>Agendamentos</small><strong data-k="total">0</strong></div>
+        <div class="kpi kpi--gold"><small>Faturamento previsto</small><strong data-k="revenue">R$ 0</strong></div>
+        <div class="kpi"><small>Concluídos</small><strong data-k="done">0</strong></div>
+        <div class="kpi"><small>Cancelados</small><strong data-k="cancelled">0</strong></div>
+      </div>
+      <div class="day-blocks" data-day-blocks></div>
+      <div class="timeline" data-timeline></div>
+    </section>
+
+    <!-- BLOQUEIOS -->
+    <section data-panel="bloqueios" hidden>
+      <form class="card block-form" data-block-form novalidate>
+        <h2 class="block-form__title">Bloquear horário</h2>
+        <p class="muted" style="margin:0 0 6px;font-size:14px">Folga, feriado, médico, curso… Os horários bloqueados somem da agenda online.</p>
+        <div class="grid-2">
+          <div class="field" data-owner-only><label for="b-barber">Quem</label>
+            <select class="input" id="b-barber" name="barberId"><option value="">Barbearia inteira</option></select></div>
+          <div class="field"><label for="b-reason">Motivo (opcional)</label>
+            <input class="input" id="b-reason" name="reason" maxlength="120" placeholder="Ex.: Feriado, folga, médico"></div>
+          <div class="field"><label for="b-date">De</label><input class="input" id="b-date" name="date" type="date" required></div>
+          <div class="field"><label for="b-end">Até (opcional)</label><input class="input" id="b-end" name="endDate" type="date"></div>
+        </div>
+        <label class="check"><input type="checkbox" name="allDay" checked data-allday> <span>Dia inteiro</span></label>
+        <div class="grid-2" data-times hidden>
+          <div class="field"><label for="b-start">Das</label><input class="input" id="b-start" name="start" type="time" value="09:00" step="900"></div>
+          <div class="field"><label for="b-stop">Até</label><input class="input" id="b-stop" name="end" type="time" value="12:00" step="900"></div>
+        </div>
+        <p class="form-error" aria-live="polite"></p>
+        <button class="btn" type="submit">Bloquear <span class="arrow">→</span></button>
+      </form>
+      <h2 class="list-title">Próximos bloqueios</h2>
+      <div class="timeline" data-blocks></div>
+    </section>
+
+    <!-- MEU PERFIL -->
+    <section data-panel="perfil" hidden>
+      <div data-profile></div>
+    </section>
+
+    <!-- EQUIPE (dono) -->
+    <section data-panel="equipe" hidden>
+      <form class="card block-form" data-add-barber novalidate>
+        <h2 class="block-form__title">Adicionar barbeiro</h2>
+        <p class="muted" style="margin:0;font-size:14px">Crie o perfil e mande o convite pelo WhatsApp. Ele cria a própria senha e já entra no painel com a agenda dele.</p>
+        <div class="grid-2">
+          <div class="field"><label for="nb-name">Nome</label><input class="input" id="nb-name" name="name" maxlength="60" required placeholder="Ex.: Marcos Lima"></div>
+          <div class="field"><label for="nb-phone">WhatsApp (para enviar o convite)</label><input class="input" id="nb-phone" name="phone" type="tel" inputmode="tel" placeholder="(11) 90000-0000"></div>
+        </div>
+        <p class="form-error" aria-live="polite"></p>
+        <button class="btn" type="submit">Criar e enviar convite <span class="arrow">→</span></button>
+      </form>
+      <h2 class="list-title">Barbeiros</h2>
+      <div class="team-grid" data-team></div>
+      <h2 class="list-title">Donos</h2>
+      <div class="timeline" data-owners></div>
+      <form class="card block-form" data-promote novalidate style="margin-top:16px">
+        <h2 class="block-form__title" style="font-size:24px">Dar acesso a uma conta existente</h2>
+        <p class="muted" style="margin:0;font-size:14px">A pessoa já tem cadastro no site? Digite o e-mail dela.</p>
+        <div class="grid-2">
+          <div class="field"><label for="pr-email">E-mail da conta</label><input class="input" id="pr-email" name="email" type="email" required></div>
+          <div class="field"><label for="pr-role">Cargo</label><select class="input" id="pr-role" name="staffRole"><option value="barber">Barbeiro (só a própria agenda)</option><option value="owner">Dono (acesso total)</option></select></div>
+        </div>
+        <p class="form-error" aria-live="polite"></p>
+        <button class="btn btn--ghost" type="submit">Dar acesso</button>
+      </form>
+    </section>
+
+    <!-- BARBEARIA (dono) -->
+    <section data-panel="barbearia" hidden>
+      <div class="card">
+        <h2 class="block-form__title">Horário de funcionamento</h2>
+        <p class="muted" style="font-size:14px;margin:4px 0 16px">Vale para todos os barbeiros que não tiverem horário próprio. Use vírgula para intervalos, ex.: <code style="color:var(--gold-2)">09:00-14:00, 15:00-20:00</code></p>
+        <div data-shop-hours></div>
+        <button class="btn" data-save-hours style="margin-top:14px">Salvar horário</button>
+      </div>
+      <h2 class="list-title">Serviços e preços</h2>
+      <div class="services-admin" data-services></div>
+      <button class="btn btn--ghost" data-new-service style="margin-top:12px">+ Novo serviço</button>
+    </section>
+
+    <!-- CLIENTES -->
+    <section data-panel="clientes" hidden>
+      <input class="input" type="search" placeholder="Buscar por nome, e-mail ou WhatsApp" data-client-q style="margin-bottom:16px">
+      <p class="muted" style="font-size:14px;margin:0 0 16px" data-owner-only>Cliente esqueceu a senha? Ele mesmo pode pedir o link em "Esqueci minha senha". Se precisar, toque em <b style="color:var(--cream)">Link de nova senha</b> e envie pelo WhatsApp (vale 24 horas, uso único).</p>
+      <p class="muted" style="font-size:14px;margin:0 0 16px" data-barber-only>Aqui aparecem os clientes que já agendaram com você.</p>
+      <div class="timeline" data-clients></div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

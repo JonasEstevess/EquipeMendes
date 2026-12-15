@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Minha conta — Barbearia Equipe Mendes</title>
+  <meta name="theme-color" content="#0a0d14">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/icons/favicon-64.png" type="image/png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Kaushan+Script&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css?v=2">
+  <link rel="stylesheet" href="/css/booking.css?v=2">
+  <link rel="stylesheet" href="/css/account.css?v=2">
+</head>
+<body>
+  <header class="nav is-scrolled">
+    <div class="container nav__inner">
+      <a class="brand" href="/"><img data-img="logo" alt="" width="44" height="44"><span>Equipe Mendes</span></a>
+      <div class="nav__actions">
+        <span data-user-slot></span>
+        <button class="btn btn--sm" data-book>Agendar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page container">
+    <div class="page__head">
+      <div>
+        <p class="eyebrow">Minha conta</p>
+        <h1 class="display" data-hello>Olá</h1>
+      </div>
+      <button class="btn btn--ghost btn--sm" data-logout>Sair</button>
+    </div>
+
+    <section data-next class="next-card"></section>
+
+    <h2 class="list-title">Próximos</h2>
+    <div class="appt-list" data-upcoming></div>
+
+    <h2 class="list-title">Histórico</h2>
+    <div class="appt-list" data-history></div>
+
+    <h2 class="list-title">Configurações</h2>
+    <div class="card switch-row">
+      <div><strong>Lembretes no celular</strong><small data-push-hint>Avisamos no dia do seu horário e se houver alguma mudança.</small></div>
+      <button class="switch" role="switch" aria-checked="false" aria-label="Lembretes no celular" data-push></button>
+    </div>
+
+    <div class="card danger-zone" style="margin-top:10px;display:grid;gap:12px">
+      <div><strong>Excluir minha conta</strong><br><small class="muted">Apaga seu cadastro e todo o histórico de agendamentos. Não dá para desfazer.</small></div>
+      <form data-delete hidden style="display:grid;gap:10px">
+        <div class="field"><label for="del-pass">Confirme sua senha</label><input class="input" id="del-pass" type="password" autocomplete="current-password" required></div>
+        <button class="btn btn--danger btn--sm" type="submit">Excluir conta e dados</button>
+      </form>
+      <button class="btn btn--danger btn--sm" style="justify-self:start" data-delete-open>Excluir minha conta</button>
+    </div>
+    <p class="muted" style="font-size:13px;margin-top:20px">Veja como cuidamos dos seus dados na <a href="/privacidade" style="color:var(--gold-2)">Política de Privacidade</a> · <a href="/api/auth/my-data" download="meus-dados.json" style="color:var(--gold-2)">Baixar meus dados</a>.</p>
+  </main>
+
+  <script type="module" src="/js/account.js"></script>
+</body>
+</html>
