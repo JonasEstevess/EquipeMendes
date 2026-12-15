@@ -4,10 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Baixe o app — Barbearia Equipe Mendes</title>
-  <meta name="description" content="Instale o app da Barbearia Equipe Mendes e agende seu corte em segundos.">
+  <meta name="description" content="Baixe o app da Barbearia Equipe Mendes: agende corte, barba e química em segundos, veja seus horários e receba lembretes. Grátis, para Android e iPhone.">
   <meta name="theme-color" content="#0a0d14">
-  <meta property="og:title" content="App da Barbearia Equipe Mendes">
-  <meta property="og:description" content="Agende seu corte em segundos. Android e iPhone.">
+  <link rel="canonical" href="https://equipemendes.vercel.app/app">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Baixe o app da Barbearia Equipe Mendes">
+  <meta property="og:description" content="Agende seu corte em segundos. Grátis, para Android e iPhone.">
+  <meta property="og:image" content="https://equipemendes.vercel.app/icons/icon-512.png">
   <link rel="icon" href="/icons/favicon-64.png" type="image/png">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -15,96 +18,136 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Kaushan+Script&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/base.css?v=2">
-  <style>
-    .app { min-height: 100svh; display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; padding-top: 110px; padding-bottom: 60px; }
-    .app h1 { font-size: clamp(64px, 11vw, 160px); margin: 14px 0 20px; }
-    .app__lead { font-size: clamp(17px, 1.5vw, 20px); max-width: 34ch; margin: 0 0 32px; }
-    .app__icon { width: 96px; height: 96px; border-radius: 24px; border: 1px solid var(--line-2); box-shadow: 0 20px 60px -20px rgba(229, 38, 47, 0.5); }
-    .panel { background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(24px, 3vw, 36px); }
-    .panel[hidden] { display: none; }
-    .panel h2 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: 34px; line-height: 1; margin: 0 0 6px; }
-    .qr { background: var(--cream); border-radius: 20px; padding: 18px; width: min(100%, 300px); margin: 20px auto 16px; }
-    .qr img { width: 100%; height: auto; }
-    .steps { list-style: none; padding: 0; margin: 20px 0 24px; display: grid; gap: 12px; counter-reset: s; }
-    .steps li { display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start; counter-increment: s; color: var(--muted); font-size: 15px; }
-    .steps li::before { content: counter(s); width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--gold-ink); font-weight: 700; font-size: 14px; }
-    .steps b { color: var(--cream); font-weight: 600; }
-    .tabs-os { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
-    .tabs-os button { height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--muted); font-size: 14px; }
-    .tabs-os button[aria-selected='true'] { background: var(--cream); color: var(--ink); border-color: var(--cream); font-weight: 600; }
-    .meta { font-size: 13px; color: var(--muted); margin-top: 14px; }
-    .center { text-align: center; }
-    @media (max-width: 860px) { .app { grid-template-columns: 1fr; padding-top: 96px; } }
-  </style>
+  <link rel="stylesheet" href="/css/app-page.css?v=2">
 </head>
 <body>
   <header class="nav is-scrolled">
     <div class="container nav__inner">
-      <a class="brand" href="/"><img src="/img/logo.webp?v=1" alt="" width="44" height="44"><span>Equipe Mendes</span></a>
-      <div class="nav__actions"><a class="btn btn--sm btn--ghost" href="/">Ir para o site</a></div>
+      <a class="brand" href="/"><img src="/img/logo.webp?v=1" alt="" width="40" height="40"><span>Equipe Mendes</span></a>
+      <div class="nav__actions"><a class="btn btn--sm btn--ghost" href="/">Voltar ao site</a></div>
     </div>
   </header>
 
-  <main class="container app">
-    <section>
-      <img class="app__icon" src="/icons/icon-192.png" alt="Ícone do app Barbearia Equipe Mendes" width="96" height="96">
-      <h1 class="display">Baixe o <span class="serif">app</span></h1>
-      <p class="app__lead">Agende seu corte em segundos, veja seus próximos horários e receba tudo direto no celular. Grátis.</p>
-      <div class="tabs-os" role="tablist" aria-label="Sistema">
-        <button role="tab" data-os="android">Android</button>
-        <button role="tab" data-os="ios">iPhone</button>
-        <button role="tab" data-os="desktop">Computador</button>
+  <main>
+    <!-- HERO -->
+    <section class="dl-hero container">
+      <div class="dl-hero__copy">
+        <p class="eyebrow">App oficial · grátis</p>
+        <h1 class="display dl-title">Baixe o <span class="serif">app!</span></h1>
+        <p class="dl-lead">Agende corte, barba e química em segundos, veja seus próximos horários e receba lembrete no dia. Tudo da Equipe Mendes, direto no seu celular.</p>
+
+        <div class="dl-ctas">
+          <a class="btn dl-btn" data-cta="android" href="/download/equipe-mendes.apk" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v6M17 10v6M9 18v3M15 18v3M6 9h12v8a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z"/><path d="M7.5 8.5a4.5 4.5 0 0 1 9 0M9 4l1 1.5M15 4l-1 1.5"/></svg>
+            <span><small>Baixar para</small>Android</span>
+          </a>
+          <a class="btn btn--ghost dl-btn" data-cta="ios" href="#instalar" data-go="ios">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1 .1-2.2.8-2.9 1.6-.6.7-1.2 1.9-1 3 1.1 0 2.3-.7 2.9-1.5.7-.8 1.1-1.9 1-3.1z"/><path d="M19.5 16.8c-.5 1.2-.8 1.7-1.5 2.8-1 1.4-2.3 3.2-4 3.2-1.5 0-1.9-1-3.9-1s-2.5 1-3.9 1c-1.7 0-2.9-1.6-3.9-3C.2 16.6 0 12.2 1.3 10.2c1-1.5 2.5-2.3 3.9-2.3 1.5 0 2.4 1 3.6 1 1.2 0 1.9-1 3.6-1 1.3 0 2.7.7 3.7 1.9-3.2 1.8-2.7 6.4.4 7z"/></svg>
+            <span><small>Instalar no</small>iPhone</span>
+          </a>
+        </div>
+        <p class="dl-meta">Versão 1.0 · 2 MB · Android 7 ou mais recente · sem anúncios</p>
+
+        <div class="dl-qr" data-only="desktop">
+          <img src="/img/qr-app.svg" alt="QR code para baixar o app no celular" width="112" height="112">
+          <p><b>Tá no computador?</b><br>Aponte a câmera do celular para o código e baixe direto nele.</p>
+        </div>
+      </div>
+
+      <div class="phone" aria-label="Prévia do app">
+        <div class="phone__frame">
+          <div class="phone__notch"></div>
+          <iframe class="phone__screen" src="/m/#/inicio" title="Prévia do app da Equipe Mendes" loading="lazy" tabindex="-1"></iframe>
+        </div>
+        <span class="phone__tag">Prévia ao vivo</span>
       </div>
     </section>
 
-    <section>
-      <!-- ANDROID -->
-      <div class="panel" data-panel="android" hidden>
-        <p class="eyebrow">Android</p>
-        <h2>Instalar no Android</h2>
-        <button class="btn btn--block" data-pwa-install hidden style="margin-top:20px">Instalar agora <span class="arrow">→</span></button>
-        <ol class="steps">
-          <li><span>Toque em <b>Baixar app</b> abaixo.</span></li>
-          <li><span>Abra o arquivo baixado <b>equipe-mendes.apk</b>.</span></li>
-          <li><span>Se aparecer um aviso, toque em <b>Configurações → Permitir desta fonte</b> e volte.</span></li>
-          <li><span>Toque em <b>Instalar</b>. Pronto, o ícone aparece na sua tela.</span></li>
-        </ol>
-        <a class="btn btn--block" href="/download/equipe-mendes.apk" download>Baixar app (2 MB) <span class="arrow">↓</span></a>
-        <p class="meta">Versão 1.0 · o app abre sempre a versão mais recente do site.</p>
+    <!-- VANTAGENS -->
+    <section class="dl-features container" aria-label="O que o app faz">
+      <article><span class="dl-ico">⚡</span><h3>Agenda em 30 segundos</h3><p>Escolha o serviço, o profissional e o horário. Só aparecem horários livres de verdade.</p></article>
+      <article><span class="dl-ico">🔔</span><h3>Lembrete no dia</h3><p>Ative as notificações e o app te avisa no dia do seu horário.</p></article>
+      <article><span class="dl-ico">📅</span><h3>Seus horários na mão</h3><p>Veja, salve no calendário ou cancele com até 2 horas de antecedência.</p></article>
+      <article><span class="dl-ico">💈</span><h3>Masculino e feminino</h3><p>Corte, degradê, barba, escova, luzes, progressiva e mais, com preço na hora.</p></article>
+    </section>
+
+    <!-- COMO INSTALAR -->
+    <section class="dl-install container" id="instalar">
+      <div class="dl-install__head">
+        <p class="eyebrow">Passo a passo</p>
+        <h2 class="display section-title">Como <span class="serif">instalar</span></h2>
+        <div class="tabs-os" role="tablist" aria-label="Sistema">
+          <button role="tab" data-os="android">Android</button>
+          <button role="tab" data-os="ios">iPhone</button>
+          <button role="tab" data-os="desktop">Computador</button>
+        </div>
       </div>
 
-      <!-- IPHONE -->
+      <div class="panel" data-panel="android" hidden>
+        <button class="btn btn--block" data-pwa-install hidden>Instalar agora, sem baixar arquivo <span class="arrow">→</span></button>
+        <ol class="steps">
+          <li><span>Toque em <b>Baixar para Android</b>.</span></li>
+          <li><span>Abra o arquivo baixado <b>equipe-mendes.apk</b> (fica nas notificações ou em Downloads).</span></li>
+          <li><span>Se o celular avisar, toque em <b>Configurações → Permitir desta fonte</b> e volte.</span></li>
+          <li><span>Toque em <b>Instalar</b>. Pronto: o ícone da Equipe Mendes aparece na sua tela.</span></li>
+        </ol>
+        <a class="btn btn--block" href="/download/equipe-mendes.apk" download>Baixar para Android (2 MB) <span class="arrow">↓</span></a>
+      </div>
+
       <div class="panel" data-panel="ios" hidden>
-        <p class="eyebrow">iPhone</p>
-        <h2>Instalar no iPhone</h2>
         <ol class="steps">
           <li><span>Abra <b>equipemendes.vercel.app</b> no <b>Safari</b>.</span></li>
-          <li><span>Toque no botão <b>Compartilhar</b> (o quadrado com a seta pra cima).</span></li>
+          <li><span>Toque em <b>Compartilhar</b> (o quadrado com a seta pra cima).</span></li>
           <li><span>Escolha <b>Adicionar à Tela de Início</b> e toque em <b>Adicionar</b>.</span></li>
+          <li><span>Abra pelo ícone novo: ele funciona como app, em tela cheia.</span></li>
         </ol>
-        <a class="btn btn--block" href="/">Abrir o site <span class="arrow">→</span></a>
+        <a class="btn btn--block" href="/m/">Abrir o app no Safari <span class="arrow">→</span></a>
       </div>
 
-      <!-- COMPUTADOR -->
-      <div class="panel center" data-panel="desktop" hidden>
-        <p class="eyebrow">Aponte a câmera</p>
-        <h2>Escaneie com o celular</h2>
-        <div class="qr"><img src="/img/qr-app.svg" alt="QR code para baixar o app da Barbearia Equipe Mendes" width="300" height="300"></div>
-        <p class="muted">Abra a câmera do celular e aponte para o código.<br>Ou acesse <b style="color:var(--cream)">equipemendes.vercel.app/app</b></p>
+      <div class="panel panel--qr" data-panel="desktop" hidden>
+        <div class="qr"><img src="/img/qr-app.svg" alt="QR code para baixar o app da Barbearia Equipe Mendes" width="260" height="260"></div>
+        <div>
+          <h3>Escaneie com o celular</h3>
+          <p class="muted">Abra a câmera do celular, aponte para o código e toque no link. Ou digite <b>equipemendes.vercel.app/app</b> no navegador do celular.</p>
+          <a class="btn btn--ghost btn--sm" href="/m/">Ou use a versão web agora →</a>
+        </div>
       </div>
+    </section>
+
+    <!-- DÚVIDAS -->
+    <section class="dl-faq container" aria-labelledby="faq-title">
+      <h2 class="display section-title" id="faq-title">Dúvidas</h2>
+      <details><summary>É seguro instalar fora da Play Store?</summary><p>Sim. O app é da própria Equipe Mendes, assinado digitalmente e baixado do site oficial. O aviso do Android aparece para qualquer app instalado fora da loja.</p></details>
+      <details><summary>O app é pago?</summary><p>Não. O app é grátis e não tem anúncios. Você só paga o serviço na barbearia.</p></details>
+      <details><summary>Preciso atualizar o app?</summary><p>Quase nunca. O app abre sempre a versão mais nova da barbearia: preços, horários e novidades chegam sozinhos.</p></details>
+      <details><summary>Não quero instalar nada. Dá pra agendar mesmo assim?</summary><p>Dá. Use o <a href="/m/">app pelo navegador</a> ou agende <a href="/#servicos">pelo site</a>: é o mesmo sistema.</p></details>
     </section>
   </main>
 
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="brand"><img src="/img/logo.webp?v=1" alt="" width="40" height="40"><span>Barbearia Equipe Mendes</span></div>
+      <p class="muted">R. Juan Gil, 40 · Vila Maracanã · (11) 97266-1739</p>
+      <a class="muted" href="/privacidade" style="font-size:13px;text-decoration:underline">Privacidade</a>
+    </div>
+  </footer>
+
   <script>
     const ua = navigator.userAgent;
-    const detected = /android/i.test(ua) ? 'android' : /iphone|ipad|ipod/i.test(ua) ? 'ios' : 'desktop';
+    const detected = /android/i.test(ua) ? 'android' : /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'ios' : 'desktop';
+    document.documentElement.dataset.device = detected;
+
     const tabs = document.querySelectorAll('[data-os]');
     function show(os) {
       tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.os === os)));
       document.querySelectorAll('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== os));
     }
     tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.os)));
+    document.querySelectorAll('[data-go]').forEach((a) => a.addEventListener('click', () => show(a.dataset.go)));
     show(detected);
+
+    // No iPhone o botão principal é o de instalar; no Android, o de baixar.
+    if (detected === 'ios') document.querySelector('.dl-ctas').append(document.querySelector('[data-cta="android"]'));
 
     // Chrome no Android: oferece instalação direta (sem baixar APK) quando disponível.
     let deferred;
