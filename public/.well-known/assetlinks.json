@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "br.com.equipemendes.app",
+        "sha256_cert_fingerprints": ["18:50:33:2D:2B:61:41:AC:F6:36:16:95:0F:D9:0D:EA:46:A4:7F:98:18:5C:A6:C3:CB:BF:54:51:03:4B:60:87"]
+      }
+    }]
