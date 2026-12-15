@@ -130,6 +130,9 @@ A chave de assinatura (`signing.keystore`) **não fica no repositório**. Guarde
 
 ## Publicação na Vercel
 
+- **Site:** https://equipemendes.vercel.app (app: `/m/`, painel: `/painel`)
+- **Projeto Vercel:** `equipemendes` · **Banco Turso:** `equipe-mendes-db` (plano grátis Starter)
+
 A Vercel não guarda arquivos entre requisições, então em produção o banco fica no **Turso** (SQLite na nuvem, plano grátis).
 
 1. **Banco:** na Vercel, abra *Storage → Marketplace → Turso* e crie um banco. A integração já cria `TURSO_DATABASE_URL` e `TURSO_AUTH_TOKEN` no projeto.
