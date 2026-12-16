@@ -68,7 +68,7 @@ bookingRouter.post('/appointments', requireAuth, ah(async (req, res) => {
   const s = await quote(Array.isArray(serviceIds) && serviceIds.length ? serviceIds : [serviceId]);
   if (!s) return res.status(400).json({ error: 'Escolha pelo menos um serviço.' });
   if (!isDate(date) || !isBookableDate(date)) return res.status(400).json({ error: 'Data indisponível.' });
-  if (!/^\d{2}:\d{2}$/.test(time || '')) return res.status(400).json({ error: 'Horário inválido.' });
+  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time || '')) return res.status(400).json({ error: 'Horário inválido.' });
   if (barberId !== 'any' && !(await getBarber(barberId))?.active) return res.status(400).json({ error: 'Barbeiro inválido.' });
 
   const [h, m] = time.split(':').map(Number);
@@ -87,7 +87,7 @@ bookingRouter.post('/appointments', requireAuth, ah(async (req, res) => {
       const candidates = barberId === 'any' ? await activeBarberIds(t) : [barberId];
       const free = await freeSlotsByBarber(candidates, date, s.duration, t);
       const chosen = candidates.find((id) => free[id].includes(start));
-      if (!chosen) throw Object.assign(new Error('Esse horário acabou de ser reservado. Escolha outro.'), { status: 409 });
+      if (!chosen) throw Object.assign(new Error('Esse horário não está mais disponível. Escolha outro.'), { status: 409 });
       const { lastInsertRowid } = await run(
         'INSERT INTO appointments (user_id, barber_id, service_id, date, start_min, end_min, price, notes, items) VALUES (?,?,?,?,?,?,?,?,?)',
         [req.user.id, chosen, s.items[0].id, date, start, start + s.duration, s.price, notes ? String(notes).slice(0, 300) : null, JSON.stringify(s.items)],
