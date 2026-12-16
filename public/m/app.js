@@ -759,9 +759,11 @@ async function renderAccount(el) {
     const f = $('form', sh);
     f.onsubmit = async (e) => {
       e.preventDefault();
+      if (!f.password.value) { $('.error', f).textContent = 'Digite sua senha.'; f.password.focus(); return; }
       try {
-        await disablePush().catch(() => {});
         await api('/auth/delete-account', { method: 'POST', body: { password: f.password.value } });
+        // Só depois de excluir: senha errada não pode desligar os lembretes.
+        await disablePush().catch(() => {});
         session.set(null);
         close();
         toast('Conta excluída.');

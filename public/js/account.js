@@ -122,10 +122,13 @@ async function initSettings() {
   openBtn.addEventListener('click', () => { form.hidden = false; openBtn.hidden = true; form.querySelector('input').focus(); });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const pass = form.querySelector('input');
+    if (!pass.value) { toast('Digite sua senha para confirmar.', 'error'); pass.focus(); return; }
     if (!confirm('Tem certeza? Sua conta e todo o histórico serão apagados para sempre.')) return;
     try {
+      await api('/auth/delete-account', { method: 'POST', body: { password: pass.value } });
+      // Só depois de excluir: senha errada não pode desligar os lembretes.
       await disablePush().catch(() => {});
-      await api('/auth/delete-account', { method: 'POST', body: { password: form.querySelector('input').value } });
       toast('Conta excluída. Até a próxima!');
       setTimeout(() => (location.href = '/'), 1000);
     } catch (err) { toast(err.message, 'error'); }
