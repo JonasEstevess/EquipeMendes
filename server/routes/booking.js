@@ -15,6 +15,11 @@ export const dayLabel = (date) => {
 export const bookingRouter = Router();
 
 // Converte uma linha do banco para o formato da API. `maps` vem de nameMaps().
+// Minutos até o início do horário (negativo se já passou).
+const minutesUntil = (a, now = nowLocal()) => (Date.parse(a.date) - Date.parse(now.date)) / 60000 + a.start_min - now.minute;
+// O cliente ainda pode cancelar pelo site/app (mesma regra usada na rota de cancelamento).
+const canCancel = (a) => a.status === 'booked' && minutesUntil(a) >= CANCEL_MIN_HOURS * 60;
+
 export function serialize(a, maps) {
   const s = maps.services.get(a.service_id);
   const b = maps.barbers.get(a.barber_id);
@@ -28,6 +33,7 @@ export function serialize(a, maps) {
     start: toHHMM(a.start_min),
     end: toHHMM(a.end_min),
     status: a.status,
+    canCancel: canCancel(a),
     price: a.price,
     notes: a.notes || null,
     service,
@@ -120,9 +126,7 @@ bookingRouter.post('/appointments/:id/cancel', requireAuth, ah(async (req, res) 
   const a = await get('SELECT * FROM appointments WHERE id = ? AND user_id = ?', [Number(req.params.id), req.user.id]);
   if (!a) return res.status(404).json({ error: 'Agendamento não encontrado.' });
   if (a.status !== 'booked') return res.status(400).json({ error: 'Este agendamento não pode mais ser cancelado.' });
-  const now = nowLocal();
-  const minutesUntil = (Date.parse(a.date) - Date.parse(now.date)) / 60000 + a.start_min - now.minute;
-  if (minutesUntil < CANCEL_MIN_HOURS * 60)
+  if (!canCancel(a))
     return res.status(400).json({ error: `Cancelamentos só com ${CANCEL_MIN_HOURS}h de antecedência. Fale com a gente no WhatsApp.` });
   await run("UPDATE appointments SET status = 'cancelled' WHERE id = ?", [a.id]);
   const appt = await serializeOne({ ...a, status: 'cancelled' });

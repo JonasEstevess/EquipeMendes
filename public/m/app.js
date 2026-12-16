@@ -594,15 +594,18 @@ async function renderAppts(el) {
     if (t) { apptTab = t.dataset.t; $$('[data-t]', el).forEach((b) => b.setAttribute('aria-pressed', b === t)); tap(); draw(); return; }
     const c = e.target.closest('[data-cancel]');
     if (c) {
+      const appt = myAppts?.upcoming?.find?.((x) => String(x.id) === c.dataset.cancel);
+      const lateSheet = (msg) => sheet(`<h3>Falta pouco para o horário</h3><p>${esc(msg)}</p><div class="stack">
+            <a class="btn btn--block" target="_blank" rel="noopener" href="${waLink(SHOP_WHATSAPP, 'Olá! Preciso cancelar/remarcar meu horário de hoje.')}" data-close>Chamar no WhatsApp</a>
+            <button class="btn btn--block btn--ghost" data-close>Voltar</button></div>`);
+      // Em cima da hora: avisa logo, sem perguntar "tem certeza?" antes.
+      if (appt && appt.canCancel === false) return lateSheet('Cancelamento pelo app só até 2h antes. Fale com a gente no WhatsApp.');
       if (!(await confirmSheet('Cancelar horário?', 'O horário será liberado para outra pessoa.', 'Sim, cancelar', true))) return;
       try { await api(`/appointments/${c.dataset.cancel}/cancel`, { method: 'POST' }); toast('Horário cancelado.'); draw(true); }
       catch (err) {
         // Em cima da hora o app não cancela: oferece falar direto com a barbearia.
-        if (/antecedência/i.test(err.message)) {
-          sheet(`<h3>Falta pouco para o horário</h3><p>${esc(err.message)}</p><div class="stack">
-            <a class="btn btn--block" target="_blank" rel="noopener" href="${waLink(SHOP_WHATSAPP, 'Olá! Preciso cancelar/remarcar meu horário de hoje.')}" data-close>Chamar no WhatsApp</a>
-            <button class="btn btn--block btn--ghost" data-close>Voltar</button></div>`);
-        } else toast(err.message, 'error');
+        if (/antecedência/i.test(err.message)) lateSheet(err.message);
+        else toast(err.message, 'error');
       }
       return;
     }
