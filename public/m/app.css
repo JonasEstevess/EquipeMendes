@@ -290,7 +290,7 @@ textarea.input { height: auto; min-height: 84px; padding: 14px 16px; resize: non
   transition: transform 0.3s var(--ease);
 }
 .actionbar__info { flex: 1; min-width: 0; line-height: 1.25; }
-.actionbar__info small { display: block; color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.actionbar__info small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: var(--muted); font-size: 13px; overflow: hidden; }  /* até 2 linhas em celular pequeno, sem cortar no meio da palavra */
 .actionbar__info strong { font-size: 18px; }
 .actionbar__info s { color: var(--muted); font-size: 13px; margin-left: 6px; font-weight: 400; }
 .actionbar .btn { flex: none; }
