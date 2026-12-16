@@ -247,3 +247,8 @@ export async function findInvite(token) {
 }
 
 export const deleteInvite = (token) => run('DELETE FROM invites WHERE token_hash = ?', [sha(String(token || ''))]);
+
+// Endereço do site para links enviados por e-mail/WhatsApp (senha, convite).
+// Em produção é fixo: um cabeçalho Host forjado não consegue trocar o link por outro site.
+export const siteOrigin = (req) =>
+  process.env.SITE_URL || (process.env.VERCEL ? 'https://equipemendes.vercel.app' : `${req.protocol}://${req.get('host')}`);

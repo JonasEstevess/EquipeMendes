@@ -3,7 +3,7 @@ import { all, get, run, getSetting } from '../db.js';
 import {
   ah, hashPassword, verifyPassword, createSession, destroySession, rateLimit, requireAuth,
   adminExists, safeEqual, consumeResetToken, findInvite, deleteInvite, createResetToken, promoteConfiguredOwner,
-  burnPasswordCheck, loginLockedFor, registerLoginFailure, clearLoginFailures,
+  burnPasswordCheck, loginLockedFor, registerLoginFailure, clearLoginFailures, siteOrigin,
 } from '../auth.js';
 import { mailEnabled, sendPasswordResetEmail } from '../mail.js';
 import { getBarber } from '../store.js';
@@ -125,7 +125,7 @@ authRouter.post('/forgot', rateLimit(5), ah(async (req, res) => {
     ]);
     if (!recent) {
       const { token } = await createResetToken(user.id, EMAIL_RESET_MINUTES / 60);
-      const url = `${req.protocol}://${req.get('host')}/redefinir-senha?token=${token}`;
+      const url = `${siteOrigin(req)}/redefinir-senha?token=${token}`;
       try {
         await sendPasswordResetEmail({ to: user.email, name: user.name, url, minutes: EMAIL_RESET_MINUTES });
       } catch (err) {
