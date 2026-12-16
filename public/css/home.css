@@ -1,7 +1,9 @@
 /* ===== cursor ===== */
 .cursor { position: fixed; left: 0; top: 0; z-index: 250; pointer-events: none; mix-blend-mode: difference; display: none; }
 .cursor span { display: block; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--cream); transition: transform 0.45s var(--ease); }
-.cursor.is-hover span { transform: scale(4); }
+.cursor.is-hover span { transform: scale(2.2); }
+/* Com o agendamento ou outra janela aberta, volta o cursor normal: o círculo cobria o texto dos botões. */
+html.lenis-stopped .cursor, body:has(.booking.is-open, .modal.is-open, dialog[open]) .cursor { display: none; }
 @media (hover: hover) and (pointer: fine) { .cursor { display: block; } }
 
 /* ===== hero ===== */
