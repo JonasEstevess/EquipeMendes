@@ -35,6 +35,7 @@
   --cream: #0f1420;
   --muted: #5d6678;
   --gold: #c81e27;
+  --bar: rgba(255, 255, 255, 0.94);
   color-scheme: light;
 }
 
@@ -163,7 +164,10 @@ input, textarea, select { font: inherit; color: inherit; font-size: 16px; } /* 1
 .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10, 13, 20, 0.05) 20%, rgba(10, 13, 20, 0.92) 78%); }
 .hero h2 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: 38px; line-height: 1.02; margin: 6px 0 14px; }
 .hero h2 .serif { font-size: 0.85em; vertical-align: 0.24em; }
-.hero p { margin: 0; color: var(--cream); opacity: 0.85; font-size: 15px; }
+.hero p { margin: 0; color: #fff; opacity: 0.85; font-size: 15px; }
+/* Texto sobre a foto fica sempre claro, inclusive no modo claro. */
+.hero h2 { color: #fff; }
+:root[data-theme="light"] .hero .serif { background: linear-gradient(180deg, #9cc4ff 0%, #3d7fe6 55%, #1f4fa8 100%); -webkit-background-clip: text; background-clip: text; }
 
 .next { margin: 14px var(--pad) 0; padding: 18px; border-radius: 22px; background: var(--gold); color: var(--gold-ink); }
 .next small { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.75; }
@@ -278,7 +282,7 @@ textarea.input { height: auto; min-height: 84px; padding: 14px 16px; resize: non
   align-items: center;
   gap: 12px;
   padding: 12px var(--pad);
-  background: rgba(21, 19, 16, 0.94);
+  background: var(--bar, rgba(10, 13, 20, 0.96));
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-top: 1px solid var(--line);
@@ -302,7 +306,7 @@ textarea.input { height: auto; min-height: 84px; padding: 14px 16px; resize: non
   grid-template-columns: repeat(4, 1fr);
   height: calc(var(--tabbar-h) + var(--safe-b));
   padding-bottom: var(--safe-b);
-  background: rgba(10, 13, 20, 0.96);
+  background: var(--bar, rgba(10, 13, 20, 0.96));  /* acompanha o tema claro/escuro */
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-top: 1px solid var(--line);
