@@ -196,7 +196,7 @@ input, textarea, select { font: inherit; color: inherit; font-size: 16px; } /* 1
 .row:active { background: var(--ink-3); }
 .row__icon { width: 36px; height: 36px; border-radius: 10px; background: var(--ink-3); display: grid; place-items: center; flex: none; }
 .row__icon svg { width: 19px; height: 19px; }
-.row__body { flex: 1; min-width: 0; }
+.row__body { flex: 1; min-width: 0; overflow-wrap: anywhere; }  /* nome ou e-mail comprido quebra a linha */
 .row__body strong { display: block; font-weight: 600; }
 .row__body small { display: block; color: var(--muted); font-size: 13px; }
 .row__end { color: var(--muted); font-size: 14px; display: flex; align-items: center; gap: 6px; }

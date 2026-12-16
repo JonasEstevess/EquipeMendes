@@ -46,6 +46,7 @@
 .tl--cancelled, .tl--no_show { border-left-color: var(--danger); opacity: 0.6; }
 .tl__time strong { font-family: var(--f-display); font-weight: 400; font-size: 30px; display: block; line-height: 1; }
 .tl__time small { color: var(--muted); }
+.tl__info { min-width: 0; overflow-wrap: anywhere; }  /* e-mail longo quebra em vez de empurrar a tela */
 .tl__info strong { display: block; font-size: 17px; }
 .tl__info span { color: var(--muted); font-size: 14px; }
 .tl__info em { display: block; font-size: 13px; color: var(--gold-2); margin-top: 4px; }
@@ -65,6 +66,10 @@
 .admin-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px; border-radius: 999px; background: var(--ink-2); border: 1px solid var(--line); }
 .admin-tabs button { height: 40px; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--muted); }
 .admin-tabs button[aria-selected='true'] { background: var(--cream); color: var(--ink); }
+@media (max-width: 640px) {
+  .admin-tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 20px; }
+  .admin-tabs button { padding: 0 6px; white-space: nowrap; font-size: 13px; }
+}
 .block-form { display: grid; gap: 14px; margin-bottom: 8px; }
 .block-form__title { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: 32px; margin: 0; }
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
