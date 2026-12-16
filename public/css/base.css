@@ -243,7 +243,7 @@ textarea.input { height: auto; padding: 14px 16px; resize: vertical; min-height:
   transition: opacity 0.5s var(--ease), transform 0.6s var(--ease);
 }
 .modal.is-open { opacity: 1; transform: translate(-50%, -50%) scale(1); pointer-events: auto; box-shadow: 0 0 0 100vmax rgba(5, 4, 3, 0.6); }
-.modal h2 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: 40px; line-height: 0.95; margin: 0 0 6px; }
+.modal h2 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: 40px; line-height: 1.05; margin: 0 0 6px; }
 .modal form { display: grid; gap: 14px; margin-top: 22px; }
 .modal__close { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--muted); }
 .modal__close:hover { background: var(--line); color: var(--cream); }
