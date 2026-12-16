@@ -17,6 +17,8 @@ const ensureReady = () =>
     .then(() => purgeExpired().catch((e) => console.error('limpeza', e.message)))
     .catch((e) => { boot = null; throw e; }));
 
+const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'self' https://www.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
+
 export const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
@@ -29,6 +31,8 @@ app.use((_req, res, next) => {
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'X-Frame-Options': 'SAMEORIGIN',
+    // Mesma política da vercel.json: só carrega recursos do próprio site (o mapa do Google é a única exceção).
+    'Content-Security-Policy': CSP,
   });
   next();
 });
@@ -56,6 +60,9 @@ if (existsSync(resolve('public'))) app.use(express.static(resolve('public'), { e
 
 // eslint-disable-next-line no-unused-vars
 app.use((err, _req, res, _next) => {
+  // Corpo inválido ou grande demais (alguém mandando lixo de propósito): responde 400/413, não "erro interno".
+  if (err.type === 'entity.parse.failed') return res.status(400).json({ error: 'Dados inválidos.' });
+  if (err.type === 'entity.too.large') return res.status(413).json({ error: 'Dados grandes demais.' });
   console.error(err);
   res.status(500).json({ error: 'Erro interno. Tente novamente.' });
 });
