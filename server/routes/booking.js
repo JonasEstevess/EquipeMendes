@@ -15,6 +15,11 @@ export const dayLabel = (date) => {
 export const bookingRouter = Router();
 
 // Converte uma linha do banco para o formato da API. `maps` vem de nameMaps().
+// Minutos até o início do horário (negativo se já passou).
+const minutesUntil = (a, now = nowLocal()) => (Date.parse(a.date) - Date.parse(now.date)) / 60000 + a.start_min - now.minute;
+// O cliente ainda pode cancelar pelo site/app (mesma regra usada na rota de cancelamento).
+const canCancel = (a) => a.status === 'booked' && minutesUntil(a) >= CANCEL_MIN_HOURS * 60;
+
 export function serialize(a, maps) {
   const s = maps.services.get(a.service_id);
   const b = maps.barbers.get(a.barber_id);
@@ -28,6 +33,7 @@ export function serialize(a, maps) {
     start: toHHMM(a.start_min),
     end: toHHMM(a.end_min),
     status: a.status,
+    canCancel: canCancel(a),
     price: a.price,
     notes: a.notes || null,
     service,
@@ -68,7 +74,7 @@ bookingRouter.post('/appointments', requireAuth, ah(async (req, res) => {
   const s = await quote(Array.isArray(serviceIds) && serviceIds.length ? serviceIds : [serviceId]);
   if (!s) return res.status(400).json({ error: 'Escolha pelo menos um serviço.' });
   if (!isDate(date) || !isBookableDate(date)) return res.status(400).json({ error: 'Data indisponível.' });
-  if (!/^\d{2}:\d{2}$/.test(time || '')) return res.status(400).json({ error: 'Horário inválido.' });
+  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time || '')) return res.status(400).json({ error: 'Horário inválido.' });
   if (barberId !== 'any' && !(await getBarber(barberId))?.active) return res.status(400).json({ error: 'Barbeiro inválido.' });
 
   const [h, m] = time.split(':').map(Number);
@@ -84,10 +90,16 @@ bookingRouter.post('/appointments', requireAuth, ah(async (req, res) => {
   try {
     // Verificação e inserção na mesma transação de escrita: evita reserva dupla.
     const created = await tx(async (t) => {
+      // A mesma pessoa não pode estar em duas cadeiras ao mesmo tempo (clique duplo, voltar e confirmar de novo).
+      const clash = await get(
+        "SELECT start_min FROM appointments WHERE user_id = ? AND date = ? AND status = 'booked' AND start_min < ? AND end_min > ? LIMIT 1",
+        [req.user.id, date, start + s.duration, start], t
+      );
+      if (clash) throw Object.assign(new Error(`Você já tem um horário marcado às ${toHHMM(clash.start_min)} nesse dia. Escolha outro horário ou cancele o anterior.`), { status: 409 });
       const candidates = barberId === 'any' ? await activeBarberIds(t) : [barberId];
       const free = await freeSlotsByBarber(candidates, date, s.duration, t);
       const chosen = candidates.find((id) => free[id].includes(start));
-      if (!chosen) throw Object.assign(new Error('Esse horário acabou de ser reservado. Escolha outro.'), { status: 409 });
+      if (!chosen) throw Object.assign(new Error('Esse horário não está mais disponível. Escolha outro.'), { status: 409 });
       const { lastInsertRowid } = await run(
         'INSERT INTO appointments (user_id, barber_id, service_id, date, start_min, end_min, price, notes, items) VALUES (?,?,?,?,?,?,?,?,?)',
         [req.user.id, chosen, s.items[0].id, date, start, start + s.duration, s.price, notes ? String(notes).slice(0, 300) : null, JSON.stringify(s.items)],
@@ -114,9 +126,7 @@ bookingRouter.post('/appointments/:id/cancel', requireAuth, ah(async (req, res) 
   const a = await get('SELECT * FROM appointments WHERE id = ? AND user_id = ?', [Number(req.params.id), req.user.id]);
   if (!a) return res.status(404).json({ error: 'Agendamento não encontrado.' });
   if (a.status !== 'booked') return res.status(400).json({ error: 'Este agendamento não pode mais ser cancelado.' });
-  const now = nowLocal();
-  const minutesUntil = (Date.parse(a.date) - Date.parse(now.date)) / 60000 + a.start_min - now.minute;
-  if (minutesUntil < CANCEL_MIN_HOURS * 60)
+  if (!canCancel(a))
     return res.status(400).json({ error: `Cancelamentos só com ${CANCEL_MIN_HOURS}h de antecedência. Fale com a gente no WhatsApp.` });
   await run("UPDATE appointments SET status = 'cancelled' WHERE id = ?", [a.id]);
   const appt = await serializeOne({ ...a, status: 'cancelled' });

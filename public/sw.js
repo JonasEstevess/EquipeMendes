@@ -1,8 +1,8 @@
 // Service worker: site abre rápido e funciona com internet instável.
 // API nunca é cacheada (horários precisam estar sempre atualizados).
-const VERSION = 'v8';
+const VERSION = 'v9';
 const CACHE = `mendes-${VERSION}`;
-const CORE = ['/m/', '/m/app.css?v=4', '/m/app.js?v=5', '/js/pricing.js', '/', '/conta', '/css/base.css', '/css/home.css', '/css/booking.css', '/css/account.css',
+const CORE = ['/m/', '/m/app.css?v=4', '/m/app.js?v=5', '/js/pricing.js', '/', '/conta', '/css/base.css', '/css/home.css', '/css/booking.css', '/css/account.css', '/css/fonts.css?v=1', '/fonts/anton-latin.woff2', '/fonts/inter-tight-latin.woff2', '/fonts/kaushan-script-latin.woff2',
   '/js/core.js', '/js/home.js', '/js/booking.js', '/js/account.js', '/img/logo.webp?v=1', '/icons/icon-192.png'];
 
 self.addEventListener('install', (e) => {
@@ -20,7 +20,7 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/')) return;
 
   // Imagens: cache primeiro. Páginas, CSS e JS: rede primeiro, cache se offline.
-  if (url.pathname.startsWith('/img/') || url.pathname.startsWith('/icons/')) {
+  if (url.pathname.startsWith('/img/') || url.pathname.startsWith('/icons/') || url.pathname.startsWith('/fonts/')) {
     e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => put(e.request, res))));
     return;
   }

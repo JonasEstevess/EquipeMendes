@@ -3,7 +3,7 @@ import { all, get, run, getSetting } from '../db.js';
 import {
   ah, hashPassword, verifyPassword, createSession, destroySession, rateLimit, requireAuth,
   adminExists, safeEqual, consumeResetToken, findInvite, deleteInvite, createResetToken, promoteConfiguredOwner,
-  burnPasswordCheck, loginLockedFor, registerLoginFailure, clearLoginFailures,
+  burnPasswordCheck, loginLockedFor, registerLoginFailure, clearLoginFailures, siteOrigin,
 } from '../auth.js';
 import { mailEnabled, sendPasswordResetEmail } from '../mail.js';
 import { getBarber } from '../store.js';
@@ -13,6 +13,14 @@ export const authRouter = Router();
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const clean = (s, max = 120) => String(s ?? '').trim().slice(0, max);
 const digits = (s) => String(s ?? '').replace(/\D/g, '');
+// Nome: some com caracteres invisíveis, troca controles (tab, quebra de linha) por espaço e junta espaços.
+const cleanName = (s) => String(s ?? '')
+  .normalize('NFC')
+  .replace(/[\p{Cf}\p{Co}\p{Cn}\u0000]/gu, '')
+  .replace(/\p{Cc}/gu, ' ')
+  .replace(/\s+/g, ' ')
+  .trim()
+  .slice(0, 80);
 const publicUser = ({ password_hash, created_at, accepted_terms_at, staff_role, ...u }) => u;
 
 // Acrescenta cargo na equipe (dono/barbeiro) e perfil de barbeiro ligado.
@@ -22,7 +30,8 @@ async function withStaff(u) {
 }
 
 function validate({ name, email, phone, password }, { needPhone = true } = {}) {
-  if (name.length < 2) return 'Informe seu nome.';
+  if ((name.match(/\p{L}/gu) || []).length < 2) return 'Informe seu nome.';
+  if (/[<>{}[\]\\/`|=;^~$#*_@]/.test(name)) return 'O nome só pode ter letras, espaço, hífen, ponto e apóstrofo.';
   if (!EMAIL_RE.test(email)) return 'E-mail inválido.';
   if (needPhone && phone.length < 10) return 'Informe um WhatsApp com DDD.';
   if (password.length < 8) return 'A senha precisa ter ao menos 8 caracteres.';
@@ -31,7 +40,7 @@ function validate({ name, email, phone, password }, { needPhone = true } = {}) {
 
 authRouter.post('/register', rateLimit(10), ah(async (req, res) => {
   const data = {
-    name: clean(req.body.name, 80),
+    name: cleanName(req.body.name),
     email: clean(req.body.email).toLowerCase(),
     phone: digits(req.body.phone).slice(0, 13),
     password: String(req.body.password ?? ''),
@@ -86,7 +95,7 @@ authRouter.post('/setup', rateLimit(5), ah(async (req, res) => {
   if (!expected || !safeEqual(code, expected)) return res.status(403).json({ error: 'Código de configuração inválido.' });
 
   const data = {
-    name: clean(req.body.name, 80),
+    name: cleanName(req.body.name),
     email: clean(req.body.email).toLowerCase(),
     phone: digits(req.body.phone).slice(0, 13),
     password: String(req.body.password ?? ''),
@@ -125,7 +134,7 @@ authRouter.post('/forgot', rateLimit(5), ah(async (req, res) => {
     ]);
     if (!recent) {
       const { token } = await createResetToken(user.id, EMAIL_RESET_MINUTES / 60);
-      const url = `${req.protocol}://${req.get('host')}/redefinir-senha?token=${token}`;
+      const url = `${siteOrigin(req)}/redefinir-senha?token=${token}`;
       try {
         await sendPasswordResetEmail({ to: user.email, name: user.name, url, minutes: EMAIL_RESET_MINUTES });
       } catch (err) {
@@ -226,7 +235,7 @@ authRouter.post('/invite', rateLimit(10), ah(async (req, res) => {
     const keepOwner = existing.role === 'admin' && (existing.staff_role || 'owner') === 'owner';
     await run("UPDATE users SET role = 'admin', staff_role = ? WHERE id = ?", [keepOwner ? 'owner' : 'barber', userId]);
   } else {
-    const data = { name: clean(req.body.name, 80) || barber.name, email, phone: digits(req.body.phone).slice(0, 13), password };
+    const data = { name: cleanName(req.body.name) || barber.name, email, phone: digits(req.body.phone).slice(0, 13), password };
     const error = validate(data);
     if (error) return res.status(400).json({ error });
     if (req.body.acceptTerms !== true) return res.status(400).json({ error: 'Aceite a Política de Privacidade para continuar.' });

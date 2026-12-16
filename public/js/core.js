@@ -44,6 +44,20 @@ export const session = {
 // ---------- formatação ----------
 export const money = (cents) => (cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 export const duration = (min) => (min >= 60 ? `${Math.floor(min / 60)}h${min % 60 ? ` ${min % 60}min` : ''}` : `${min}min`);
+// Confere login/cadastro antes de ir ao servidor. Devolve [mensagem, nome do campo] ou null.
+export function checkAuthForm(data, mode) {
+  const reg = mode === 'register';
+  const email = String(data.email || '').trim();
+  if (reg && (String(data.name || '').match(/\p{L}/gu) || []).length < 2) return ['Digite seu nome.', 'name'];
+  if (!email) return ['Digite seu e-mail.', 'email'];
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return ['Esse e-mail parece incompleto. Confira (ex.: nome@gmail.com).', 'email'];
+  if (reg && String(data.phone || '').replace(/\D/g, '').length < 10) return ['Digite seu WhatsApp com DDD.', 'phone'];
+  if (!data.password) return ['Digite sua senha.', 'password'];
+  if (reg && data.password.length < 8) return ['A senha precisa ter pelo menos 8 caracteres.', 'password'];
+  if (reg && !data.acceptTerms) return ['Para criar a conta, marque que leu a Política de Privacidade.', 'acceptTerms'];
+  return null;
+}
+
 export function parseDate(iso) { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); }
 export function isoDate(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 export const fmtDay = (iso, opts = { weekday: 'long', day: 'numeric', month: 'long' }) => { const s = parseDate(iso).toLocaleDateString('pt-BR', opts); return s.charAt(0).toUpperCase() + s.slice(1); };
@@ -190,6 +204,8 @@ function buildAuthModal() {
     err.textContent = '';
     const data = Object.fromEntries(new FormData(form));
     data.acceptTerms = form.acceptTerms.checked;
+    const bad = checkAuthForm(data, mode);
+    if (bad) { err.textContent = bad[0]; form.elements[bad[1]]?.focus(); return; }
     const btn = form.querySelector('button[type=submit]');
     btn.disabled = true;
     try {

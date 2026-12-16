@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { all, get, run } from '../db.js';
 import {
-  ah, requireStaff, requireOwner, isOwner, canManageBarber, createResetToken, createInvite,
+  ah, requireStaff, requireOwner, isOwner, canManageBarber, createResetToken, createInvite, siteOrigin,
 } from '../auth.js';
 import { categories } from '../catalog.js';
 import {
@@ -19,7 +19,7 @@ const fail = (status, error) => Object.assign(new Error(error), { status });
 const SELECT = `SELECT a.*, u.name AS client_name, u.phone AS client_phone, u.email AS client_email
                   FROM appointments a JOIN users u ON u.id = a.user_id`;
 const toMinutes = (hhmm) => (/^\d{2}:\d{2}$/.test(hhmm || '') ? Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3)) : null);
-const origin = (req) => `${req.protocol}://${req.get('host')}`;
+const origin = siteOrigin;
 
 // Barbeiro só enxerga a própria agenda; dono escolhe (ou vê todos).
 function scopeBarber(req, requested) {

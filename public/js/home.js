@@ -8,6 +8,16 @@ const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 if (!location.hash) scrollTo(0, 0);
 
+// mapa do Google só carrega quando a pessoa pede (LGPD: nada de terceiros sem ação do visitante)
+document.querySelector('[data-map-load]')?.addEventListener('click', (e) => {
+  const box = e.currentTarget.closest('[data-map]');
+  const f = document.createElement('iframe');
+  f.title = 'Mapa da Barbearia Equipe Mendes';
+  f.referrerPolicy = 'no-referrer';
+  f.src = box.dataset.map;
+  box.replaceChildren(f);
+});
+
 // imagens
 document.querySelectorAll('[data-img]').forEach((img) => (img.src = IMG[img.dataset.img]));
 document.querySelector('[data-year]').textContent = new Date().getFullYear();
