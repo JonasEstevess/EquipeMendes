@@ -183,7 +183,9 @@
 .barber:has(.barber__photo)::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,13,20,0.2), rgba(10,13,20,0.85)); }
 .barber:hover .barber__photo { transform: scale(1.05); opacity: 0.75; }
 .barber__role { color: var(--gold); font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; }
-.barber h3 { font-family: var(--f-display); font-weight: 400; font-size: clamp(48px, 6vw, 80px); line-height: 0.9; text-transform: uppercase; margin: 10px 0 8px; }
+.barber { container-type: inline-size; }
+/* nome sempre cabe no card (até nomes longos cadastrados no painel) e o rabo do Q não encosta na linha de baixo */
+.barber h3 { font-family: var(--f-display); font-weight: 400; font-size: min(clamp(48px, 6vw, 80px), 24cqi); line-height: 1.02; overflow-wrap: anywhere; text-transform: uppercase; margin: 10px 0 8px; }
 
 /* ===== galeria ===== */
 .gallery { position: relative; height: 300vh; }
@@ -194,7 +196,7 @@
 .gallery__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
 .gallery__item:hover img { transform: scale(1.06); }
 .gallery__item--cta { display: grid; place-items: center; text-align: center; background: var(--gold); color: var(--gold-ink); padding: 24px; cursor: pointer; }
-.gallery__item--cta strong { font-family: var(--f-display); font-weight: 400; font-size: 54px; line-height: 0.9; text-transform: uppercase; display: block; }
+.gallery__item--cta strong { font-family: var(--f-display); font-weight: 400; font-size: 54px; line-height: 1.02; text-transform: uppercase; display: block; }
 @media (max-width: 860px) {
   .gallery { height: auto; padding: 80px 0; }
   .gallery__sticky { position: static; height: auto; }
@@ -227,8 +229,9 @@
 .final { position: relative; padding: clamp(80px, 12vw, 160px) 0; background: var(--gold); color: var(--gold-ink); overflow: hidden; }
 /* faixa de poste de barbeiro (identidade Equipe Mendes) */
 .final::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; background: repeating-linear-gradient(-45deg, #fff 0 12px, #e5262f 12px 24px, #fff 24px 36px, #2d6fd6 36px 48px); }
-.final__title { font-size: clamp(64px, 14vw, 230px); }
-.final__title .serif { color: #fff; background: none; -webkit-text-fill-color: #fff; }
+.final__title { font-size: clamp(64px, 14vw, 230px); line-height: 1; }
+/* palavra manuscrita menor e levantada: a perna do "p" não encosta na linha de baixo */
+.final__title .serif { color: #fff; background: none; -webkit-text-fill-color: #fff; font-size: 0.8em; vertical-align: 0.3em; }
 .final__btn { --bg: var(--ink); --fg: var(--cream); margin-top: 40px; height: 64px; padding: 0 34px; font-size: 17px; }
 .final__btn::before { background: var(--cream); }
 .final__btn:hover { --fg: var(--ink); }
