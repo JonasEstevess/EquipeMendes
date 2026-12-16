@@ -23,6 +23,26 @@ if (!reduce && window.Lenis) {
 document.querySelectorAll('[data-split]').forEach((el) => {
   el.innerHTML = [...el.textContent].map((c, i) => `<span class="ch" style="transition-delay:${i * 55}ms">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('');
 });
+// título sempre do tamanho da tela: mede as linhas e ajusta a fonte para caber sem cortar
+const heroTitle = document.querySelector('.hero__title');
+function fitHeroTitle() {
+  if (!heroTitle) return;
+  heroTitle.style.fontSize = '';
+  const lines = [...heroTitle.querySelectorAll('.hero__line')];
+  if (!lines.length) return;
+  // largura real das letras (offsetWidth ignora a animação de entrada)
+  const lineW = lines.map((l) => [...l.children].reduce((w, c) => w + c.offsetWidth, 0));
+  const gap = heroTitle.querySelector('.hero__gap');
+  const stacked = !gap || gap.offsetWidth === 0;
+  const width = stacked ? Math.max(...lineW) : lineW.reduce((a, b) => a + b, 0) + gap.offsetWidth;
+  const avail = document.documentElement.clientWidth * (stacked ? 0.9 : 0.94);
+  const size = parseFloat(getComputedStyle(heroTitle).fontSize);
+  if (width > 0) heroTitle.style.fontSize = `${Math.min(size * (avail / width), stacked ? 200 : 280)}px`;
+}
+fitHeroTitle();
+document.fonts?.ready.then(fitHeroTitle);
+let fitTimer;
+addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitHeroTitle, 100); });
 requestAnimationFrame(() => setTimeout(() => document.body.classList.add('is-loaded'), 60));
 
 initNav();

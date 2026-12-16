@@ -16,7 +16,7 @@
 }
 .hero__top { display: flex; gap: 10px; flex-wrap: wrap; position: relative; }
 .hero__title {
-  font-size: clamp(64px, 18.6vw, 300px);
+  font-size: clamp(56px, 12.6vw, 280px);
   text-align: center;
   margin: 2vh 0 -0.06em;
   color: var(--cream);
@@ -69,7 +69,7 @@
   .hero { padding-top: 84px; }
   .hero__grid { grid-template-columns: 1fr; }
   .hero__media { aspect-ratio: 4 / 3; order: -1; }
-  .hero__title { font-size: min(31vw, 210px); line-height: 0.84; margin: 2vh 0 20px; }
+  .hero__title { font-size: min(27vw, 200px); line-height: 0.84; margin: 2vh 0 20px; }
   .hero__line { display: block; }
   .hero__gap { display: none; }
   .scroll-hint { display: none; }
@@ -259,3 +259,4 @@
 .chip--app:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -10px rgba(229, 38, 47, 0.7); }
 .chip--app .arrow { display: inline-block; transition: transform 0.4s var(--ease); }
 .chip--app:hover .arrow { transform: translateX(3px); }
+.ico-phone { width: 1em; height: 1em; vertical-align: -0.15em; margin-right: 2px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
