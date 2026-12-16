@@ -84,6 +84,12 @@ bookingRouter.post('/appointments', requireAuth, ah(async (req, res) => {
   try {
     // Verificação e inserção na mesma transação de escrita: evita reserva dupla.
     const created = await tx(async (t) => {
+      // A mesma pessoa não pode estar em duas cadeiras ao mesmo tempo (clique duplo, voltar e confirmar de novo).
+      const clash = await get(
+        "SELECT start_min FROM appointments WHERE user_id = ? AND date = ? AND status = 'booked' AND start_min < ? AND end_min > ? LIMIT 1",
+        [req.user.id, date, start + s.duration, start], t
+      );
+      if (clash) throw Object.assign(new Error(`Você já tem um horário marcado às ${toHHMM(clash.start_min)} nesse dia. Escolha outro horário ou cancele o anterior.`), { status: 409 });
       const candidates = barberId === 'any' ? await activeBarberIds(t) : [barberId];
       const free = await freeSlotsByBarber(candidates, date, s.duration, t);
       const chosen = candidates.find((id) => free[id].includes(start));
