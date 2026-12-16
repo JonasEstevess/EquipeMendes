@@ -1,7 +1,7 @@
 // Barbearia Equipe Mendes — app mobile (SPA). Telas: Início, Agendar, Horários, Conta.
 import {
   api, session, toast, money, duration, esc, fmtDay, parseDate, isoDate, icsFor, waLink, maskPhone, firstName,
-  pushStatus, enablePush, disablePush, SHOP_WHATSAPP, directionsUrl,
+  pushStatus, enablePush, disablePush, SHOP_WHATSAPP, directionsUrl, checkAuthForm,
 } from '/js/core.js';
 import { resolveSelection } from '/js/pricing.js';
 
@@ -642,9 +642,11 @@ function authForm(box, { mode = 'login', onDone } = {}) {
       const err = $('.error', form);
       err.textContent = '';
       const btn = $('button[type=submit]', form);
-      btn.disabled = true;
       const data = Object.fromEntries(new FormData(form));
       data.acceptTerms = !!form.acceptTerms?.checked;
+      const bad = checkAuthForm(data, mode);
+      if (bad) { err.textContent = bad[0]; form.elements[bad[1]]?.focus(); return; }
+      btn.disabled = true;
       try {
         const { user } = await api(`/auth/${mode}`, { method: 'POST', body: data });
         session.set(user);
