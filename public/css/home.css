@@ -251,3 +251,11 @@
   .space { grid-template-columns: 1fr; }
   .space__item:nth-child(even) { transform: none; }
 }
+
+/* Atalho "Baixe o app!" */
+.nav__links a.nav__app { color: var(--cream); background: rgba(229, 38, 47, 0.16); border: 1px solid rgba(229, 38, 47, 0.45); }
+.nav__links a.nav__app:hover { background: var(--gold); color: var(--gold-ink); }
+.chip--app { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); font-weight: 600; transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease); }
+.chip--app:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -10px rgba(229, 38, 47, 0.7); }
+.chip--app .arrow { display: inline-block; transition: transform 0.4s var(--ease); }
+.chip--app:hover .arrow { transform: translateX(3px); }
